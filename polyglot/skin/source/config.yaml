@@ -1,0 +1,9 @@
+schemaVersion: 2
+pinyin:
+  phone:
+    portrait: lrimePortrait
+    landscape: lrimeLandscape
+  pad:
+    portrait: lrimePortrait
+    landscape: lrimeLandscape
+    floating: lrimePortrait

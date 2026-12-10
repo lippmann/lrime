@@ -1,0 +1,12 @@
+schema:
+  schema_id: lrime_jyut_index
+  name: lrime_jyut_index
+  version: 1.0.0-beta.1
+speller:
+  alphabet: abcdefghijklmnopqrstuvwxyz!@#$%^
+  algebra:
+  - derive/\d$//
+  - xlit|123456|!@#$%^|
+translator:
+  dictionary: jyut6ping3
+  prism: lrime_jyut_index

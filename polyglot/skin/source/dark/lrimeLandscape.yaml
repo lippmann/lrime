@@ -1,0 +1,1392 @@
+preeditHeight: 24
+toolbarHeight: 37
+keyboardHeight: 195
+layerBg:
+  buttonStyleType: geometry
+  normalColor: '#24272401'
+  highlightColor: '#24272401'
+keyCap:
+  buttonStyleType: geometry
+  normalColor: '#3A3D38'
+  highlightColor: '#50564D'
+  insets:
+    top: 2
+    left: 2
+    bottom: 3
+    right: 2
+  cornerRadius: 7
+  normalLowerEdgeColor: '#1B1F1D'
+toneCap:
+  buttonStyleType: geometry
+  normalColor: '#543832'
+  highlightColor: '#50564D'
+  insets:
+    top: 2
+    left: 2
+    bottom: 3
+    right: 2
+  cornerRadius: 7
+  normalLowerEdgeColor: '#1B1F1D'
+fcnCap:
+  buttonStyleType: geometry
+  normalColor: '#464C45'
+  highlightColor: '#50564D'
+  insets:
+    top: 2
+    left: 2
+    bottom: 3
+    right: 2
+  cornerRadius: 7
+  normalLowerEdgeColor: '#1B1F1D'
+accentCap:
+  buttonStyleType: geometry
+  normalColor: '#A45148'
+  highlightColor: '#50564D'
+  insets:
+    top: 2
+    left: 2
+    bottom: 3
+    right: 2
+  cornerRadius: 7
+  normalLowerEdgeColor: '#1B1F1D'
+preeditStyle:
+  foregroundStyle: preeditText
+  backgroundStyle: layerBg
+  insets:
+    top: 2
+    left: 9
+preeditText:
+  fontSize: 13
+  textColor: '#C7CEC2'
+toolbarStyle:
+  backgroundStyle: layerBg
+toolbarLayout:
+- HStack:
+    subviews:
+    - Cell: schemeMenu
+    - Cell: traditional
+    - Cell: appSettings
+schemeMenu:
+  backgroundStyle: fcnCap
+  foregroundStyle: schemeMenuLabel
+  action:
+    shortcut: '#RimeSwitcher'
+  size:
+    width: 7/10
+schemeMenuLabel:
+  buttonStyleType: text
+  text: LRIME  ·  雙拼  注音  粵拼
+  fontSize: 12
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+traditional:
+  backgroundStyle: fcnCap
+  foregroundStyle: traditionalLabel
+  action:
+    rimeOption: simplification
+  size:
+    width: 2/10
+traditionalLabel:
+  buttonStyleType: text
+  text: 簡／繁
+  fontSize: 12
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+appSettings:
+  backgroundStyle: fcnCap
+  foregroundStyle: appSettingsLabel
+  action: settings
+  size:
+    width: 1/10
+appSettingsLabel:
+  buttonStyleType: text
+  text: 設
+  fontSize: 12
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+horizontalCandidatesStyle:
+  backgroundStyle: layerBg
+  insets:
+    left: 5
+    top: 2
+    bottom: 2
+horizontalCandidatesLayout:
+- HStack:
+    subviews:
+    - Cell: candidates
+    - Cell: moreCandidates
+candidates:
+  type: horizontalCandidates
+  candidateStyle: candidateStyle
+  maxColumns: 6
+  interCellSpacing: 4
+moreCandidates:
+  backgroundStyle: fcnCap
+  foregroundStyle: moreCandidatesLabel
+  action:
+    shortcut: '#candidateFilterPanelToggle'
+  size:
+    width: 35
+moreCandidatesLabel:
+  buttonStyleType: text
+  text: ⌄
+  fontSize: 16
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+candidateStyle:
+  insets:
+    top: 3
+    bottom: 3
+  textColor: '#F9F3E9'
+  preferredTextColor: '#F9F3E9'
+  preferredBackgroundColor: '#334C40'
+  commentColor: '#FFE4D9'
+  preferredCommentColor: '#FFE4D9'
+  textFontSize: 18
+  commentFontSize: 11
+  backgroundCornerRadius: 6
+candidateFilterPanelStyle:
+  textColor: '#F9F3E9'
+  heading:
+    textColor: '#C7CEC2'
+  selected:
+    textColor: '#F9F3E9'
+    backgroundColor: '#334C40'
+keyboardStyle:
+  backgroundStyle: layerBg
+  insets:
+    left: 3
+    right: 3
+    bottom: 3
+keyboardLayout:
+- HStack:
+    subviews:
+    - Cell: key_1
+    - Cell: key_2
+    - Cell: key_3
+    - Cell: key_4
+    - Cell: key_5
+    - Cell: key_6
+    - Cell: key_7
+    - Cell: key_8
+    - Cell: key_9
+    - Cell: key_0
+    - Cell: key_dash
+- HStack:
+    subviews:
+    - Cell: key_q
+    - Cell: key_w
+    - Cell: key_e
+    - Cell: key_r
+    - Cell: key_t
+    - Cell: key_y
+    - Cell: key_u
+    - Cell: key_i
+    - Cell: key_o
+    - Cell: key_p
+- HStack:
+    subviews:
+    - Cell: key_a
+    - Cell: key_s
+    - Cell: key_d
+    - Cell: key_f
+    - Cell: key_g
+    - Cell: key_h
+    - Cell: key_j
+    - Cell: key_k
+    - Cell: key_l
+    - Cell: key_semicolon
+- HStack:
+    subviews:
+    - Cell: key_z
+    - Cell: key_x
+    - Cell: key_c
+    - Cell: key_v
+    - Cell: key_b
+    - Cell: key_n
+    - Cell: key_m
+    - Cell: key_comma
+    - Cell: key_period
+    - Cell: key_slash
+- HStack:
+    subviews:
+    - Cell: cantonese1
+    - Cell: cantonese2
+    - Cell: cantonese3
+    - Cell: cantonese4
+    - Cell: cantonese5
+    - Cell: cantonese6
+- HStack:
+    subviews:
+    - Cell: globe
+    - Cell: numeric
+    - Cell: zhuyinFirst
+    - Cell: spaceKey
+    - Cell: backspaceKey
+    - Cell: enterKey
+key_1:
+  action:
+    character: '1'
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_1Zh
+  - key_1Latin
+key_1Zh:
+  buttonStyleType: text
+  text: ㄅ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_1Latin:
+  buttonStyleType: text
+  text: '1'
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_2:
+  action:
+    character: '2'
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_2Zh
+  - key_2Latin
+key_2Zh:
+  buttonStyleType: text
+  text: ㄉ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_2Latin:
+  buttonStyleType: text
+  text: '2'
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_3:
+  action:
+    character: '3'
+  backgroundStyle: fcnCap
+  foregroundStyle:
+  - key_3Zh
+  - key_3Latin
+key_3Zh:
+  buttonStyleType: text
+  text: ˇ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_3Latin:
+  buttonStyleType: text
+  text: '3'
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_4:
+  action:
+    character: '4'
+  backgroundStyle: fcnCap
+  foregroundStyle:
+  - key_4Zh
+  - key_4Latin
+key_4Zh:
+  buttonStyleType: text
+  text: ˋ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_4Latin:
+  buttonStyleType: text
+  text: '4'
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_5:
+  action:
+    character: '5'
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_5Zh
+  - key_5Latin
+key_5Zh:
+  buttonStyleType: text
+  text: ㄓ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_5Latin:
+  buttonStyleType: text
+  text: '5'
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_6:
+  action:
+    character: '6'
+  backgroundStyle: fcnCap
+  foregroundStyle:
+  - key_6Zh
+  - key_6Latin
+key_6Zh:
+  buttonStyleType: text
+  text: ˊ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_6Latin:
+  buttonStyleType: text
+  text: '6'
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_7:
+  action:
+    character: '7'
+  backgroundStyle: fcnCap
+  foregroundStyle:
+  - key_7Zh
+  - key_7Latin
+key_7Zh:
+  buttonStyleType: text
+  text: ˙
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_7Latin:
+  buttonStyleType: text
+  text: '7'
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_8:
+  action:
+    character: '8'
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_8Zh
+  - key_8Latin
+key_8Zh:
+  buttonStyleType: text
+  text: ㄚ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_8Latin:
+  buttonStyleType: text
+  text: '8'
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_9:
+  action:
+    character: '9'
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_9Zh
+  - key_9Latin
+key_9Zh:
+  buttonStyleType: text
+  text: ㄞ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_9Latin:
+  buttonStyleType: text
+  text: '9'
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_0:
+  action:
+    character: '0'
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_0Zh
+  - key_0Latin
+key_0Zh:
+  buttonStyleType: text
+  text: ㄢ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_0Latin:
+  buttonStyleType: text
+  text: '0'
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_dash:
+  action:
+    character: '-'
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_dashZh
+  - key_dashLatin
+key_dashZh:
+  buttonStyleType: text
+  text: ㄦ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_dashLatin:
+  buttonStyleType: text
+  text: '-'
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_q:
+  action:
+    character: q
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_qZh
+  - key_qLatin
+key_qZh:
+  buttonStyleType: text
+  text: ㄆ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_qLatin:
+  buttonStyleType: text
+  text: Q
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_w:
+  action:
+    character: w
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_wZh
+  - key_wLatin
+key_wZh:
+  buttonStyleType: text
+  text: ㄊ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_wLatin:
+  buttonStyleType: text
+  text: W
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_e:
+  action:
+    character: e
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_eZh
+  - key_eLatin
+key_eZh:
+  buttonStyleType: text
+  text: ㄍ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_eLatin:
+  buttonStyleType: text
+  text: E
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_r:
+  action:
+    character: r
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_rZh
+  - key_rLatin
+key_rZh:
+  buttonStyleType: text
+  text: ㄐ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_rLatin:
+  buttonStyleType: text
+  text: R
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_t:
+  action:
+    character: t
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_tZh
+  - key_tLatin
+key_tZh:
+  buttonStyleType: text
+  text: ㄔ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_tLatin:
+  buttonStyleType: text
+  text: T
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_y:
+  action:
+    character: y
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_yZh
+  - key_yLatin
+key_yZh:
+  buttonStyleType: text
+  text: ㄗ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_yLatin:
+  buttonStyleType: text
+  text: Y
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_u:
+  action:
+    character: u
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_uZh
+  - key_uLatin
+key_uZh:
+  buttonStyleType: text
+  text: ㄧ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_uLatin:
+  buttonStyleType: text
+  text: U
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_i:
+  action:
+    character: i
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_iZh
+  - key_iLatin
+key_iZh:
+  buttonStyleType: text
+  text: ㄛ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_iLatin:
+  buttonStyleType: text
+  text: I
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_o:
+  action:
+    character: o
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_oZh
+  - key_oLatin
+key_oZh:
+  buttonStyleType: text
+  text: ㄟ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_oLatin:
+  buttonStyleType: text
+  text: O
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_p:
+  action:
+    character: p
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_pZh
+  - key_pLatin
+key_pZh:
+  buttonStyleType: text
+  text: ㄣ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_pLatin:
+  buttonStyleType: text
+  text: P
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_a:
+  action:
+    character: a
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_aZh
+  - key_aLatin
+key_aZh:
+  buttonStyleType: text
+  text: ㄇ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_aLatin:
+  buttonStyleType: text
+  text: A
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_s:
+  action:
+    character: s
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_sZh
+  - key_sLatin
+key_sZh:
+  buttonStyleType: text
+  text: ㄋ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_sLatin:
+  buttonStyleType: text
+  text: S
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_d:
+  action:
+    character: d
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_dZh
+  - key_dLatin
+key_dZh:
+  buttonStyleType: text
+  text: ㄎ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_dLatin:
+  buttonStyleType: text
+  text: D
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_f:
+  action:
+    character: f
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_fZh
+  - key_fLatin
+key_fZh:
+  buttonStyleType: text
+  text: ㄑ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_fLatin:
+  buttonStyleType: text
+  text: F
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_g:
+  action:
+    character: g
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_gZh
+  - key_gLatin
+key_gZh:
+  buttonStyleType: text
+  text: ㄕ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_gLatin:
+  buttonStyleType: text
+  text: G
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_h:
+  action:
+    character: h
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_hZh
+  - key_hLatin
+key_hZh:
+  buttonStyleType: text
+  text: ㄘ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_hLatin:
+  buttonStyleType: text
+  text: H
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_j:
+  action:
+    character: j
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_jZh
+  - key_jLatin
+key_jZh:
+  buttonStyleType: text
+  text: ㄨ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_jLatin:
+  buttonStyleType: text
+  text: J
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_k:
+  action:
+    character: k
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_kZh
+  - key_kLatin
+key_kZh:
+  buttonStyleType: text
+  text: ㄜ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_kLatin:
+  buttonStyleType: text
+  text: K
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_l:
+  action:
+    character: l
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_lZh
+  - key_lLatin
+key_lZh:
+  buttonStyleType: text
+  text: ㄠ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_lLatin:
+  buttonStyleType: text
+  text: L
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_semicolon:
+  action:
+    character: ;
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_semicolonZh
+  - key_semicolonLatin
+key_semicolonZh:
+  buttonStyleType: text
+  text: ㄤ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_semicolonLatin:
+  buttonStyleType: text
+  text: ;
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_z:
+  action:
+    character: z
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_zZh
+  - key_zLatin
+key_zZh:
+  buttonStyleType: text
+  text: ㄈ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_zLatin:
+  buttonStyleType: text
+  text: Z
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_x:
+  action:
+    character: x
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_xZh
+  - key_xLatin
+key_xZh:
+  buttonStyleType: text
+  text: ㄌ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_xLatin:
+  buttonStyleType: text
+  text: X
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_c:
+  action:
+    character: c
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_cZh
+  - key_cLatin
+key_cZh:
+  buttonStyleType: text
+  text: ㄏ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_cLatin:
+  buttonStyleType: text
+  text: C
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_v:
+  action:
+    character: v
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_vZh
+  - key_vLatin
+key_vZh:
+  buttonStyleType: text
+  text: ㄒ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_vLatin:
+  buttonStyleType: text
+  text: V
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_b:
+  action:
+    character: b
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_bZh
+  - key_bLatin
+key_bZh:
+  buttonStyleType: text
+  text: ㄖ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_bLatin:
+  buttonStyleType: text
+  text: B
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_n:
+  action:
+    character: n
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_nZh
+  - key_nLatin
+key_nZh:
+  buttonStyleType: text
+  text: ㄙ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_nLatin:
+  buttonStyleType: text
+  text: N
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_m:
+  action:
+    character: m
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_mZh
+  - key_mLatin
+key_mZh:
+  buttonStyleType: text
+  text: ㄩ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_mLatin:
+  buttonStyleType: text
+  text: M
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_comma:
+  action:
+    character: ','
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_commaZh
+  - key_commaLatin
+key_commaZh:
+  buttonStyleType: text
+  text: ㄝ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_commaLatin:
+  buttonStyleType: text
+  text: ','
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_period:
+  action:
+    character: .
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_periodZh
+  - key_periodLatin
+key_periodZh:
+  buttonStyleType: text
+  text: ㄡ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_periodLatin:
+  buttonStyleType: text
+  text: .
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+key_slash:
+  action:
+    character: /
+  backgroundStyle: keyCap
+  foregroundStyle:
+  - key_slashZh
+  - key_slashLatin
+key_slashZh:
+  buttonStyleType: text
+  text: ㄥ
+  fontSize: 15
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+  center:
+    x: 0.5
+    y: 0.36
+key_slashLatin:
+  buttonStyleType: text
+  text: /
+  fontSize: 9
+  normalColor: '#C7CEC2'
+  highlightColor: '#C7CEC2'
+  center:
+    x: 0.5
+    y: 0.75
+cantonese1:
+  backgroundStyle: toneCap
+  foregroundStyle: cantonese1Label
+  action:
+    character: '!'
+cantonese1Label:
+  buttonStyleType: text
+  text: 粵1
+  fontSize: 12
+  normalColor: '#FFE4D9'
+  highlightColor: '#FFE4D9'
+cantonese2:
+  backgroundStyle: toneCap
+  foregroundStyle: cantonese2Label
+  action:
+    character: '@'
+cantonese2Label:
+  buttonStyleType: text
+  text: 粵2
+  fontSize: 12
+  normalColor: '#FFE4D9'
+  highlightColor: '#FFE4D9'
+cantonese3:
+  backgroundStyle: toneCap
+  foregroundStyle: cantonese3Label
+  action:
+    character: '#'
+cantonese3Label:
+  buttonStyleType: text
+  text: 粵3
+  fontSize: 12
+  normalColor: '#FFE4D9'
+  highlightColor: '#FFE4D9'
+cantonese4:
+  backgroundStyle: toneCap
+  foregroundStyle: cantonese4Label
+  action:
+    character: $
+cantonese4Label:
+  buttonStyleType: text
+  text: 粵4
+  fontSize: 12
+  normalColor: '#FFE4D9'
+  highlightColor: '#FFE4D9'
+cantonese5:
+  backgroundStyle: toneCap
+  foregroundStyle: cantonese5Label
+  action:
+    character: '%'
+cantonese5Label:
+  buttonStyleType: text
+  text: 粵5
+  fontSize: 12
+  normalColor: '#FFE4D9'
+  highlightColor: '#FFE4D9'
+cantonese6:
+  backgroundStyle: toneCap
+  foregroundStyle: cantonese6Label
+  action:
+    character: ^
+cantonese6Label:
+  buttonStyleType: text
+  text: 粵6
+  fontSize: 12
+  normalColor: '#FFE4D9'
+  highlightColor: '#FFE4D9'
+globe:
+  backgroundStyle: fcnCap
+  foregroundStyle: globeLabel
+  action: nextKeyboard
+  size:
+    width: 1/10
+globeLabel:
+  buttonStyleType: text
+  text: ◎
+  fontSize: 14
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+numeric:
+  backgroundStyle: fcnCap
+  foregroundStyle: numericLabel
+  action:
+    keyboardType: numeric
+  size:
+    width: 1/10
+numericLabel:
+  buttonStyleType: text
+  text: '123'
+  fontSize: 14
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+zhuyinFirst:
+  backgroundStyle: fcnCap
+  foregroundStyle: zhuyinFirstLabel
+  action:
+    character: '='
+  size:
+    width: 1/10
+zhuyinFirstLabel:
+  buttonStyleType: text
+  text: ˉ
+  fontSize: 14
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+spaceKey:
+  backgroundStyle: keyCap
+  foregroundStyle: spaceKeyLabel
+  action: space
+  size:
+    width: 4/10
+spaceKeyLabel:
+  buttonStyleType: text
+  text: 空格
+  fontSize: 14
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+backspaceKey:
+  backgroundStyle: fcnCap
+  foregroundStyle: backspaceKeyLabel
+  action: backspace
+  size:
+    width: 1/10
+  repeatAction: backspace
+backspaceKeyLabel:
+  buttonStyleType: text
+  text: 刪
+  fontSize: 14
+  normalColor: '#F9F3E9'
+  highlightColor: '#F9F3E9'
+enterKey:
+  backgroundStyle: accentCap
+  foregroundStyle: enterKeyLabel
+  action: enter
+  size:
+    width: 2/10
+enterKeyLabel:
+  buttonStyleType: text
+  text: 換行
+  fontSize: 14
+  normalColor: '#FFFFFF'
+  highlightColor: '#FFFFFF'

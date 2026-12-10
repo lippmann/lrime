@@ -1,0 +1,208 @@
+custom_phrase:
+  db_class: stabledb
+  dictionary: ''
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 1
+  user_dict: custom_phrase
+customization: 1643915550
+engine:
+  filters:
+  - simplifier
+  - uniquifier
+  processors:
+  - ascii_composer
+  - recognizer
+  - key_binder
+  - speller
+  - punctuator
+  - selector
+  - navigator
+  - express_editor
+  segmentors:
+  - ascii_segmentor
+  - matcher
+  - abc_segmentor
+  - punct_segmentor
+  - fallback_segmentor
+  translators:
+  - punct_translator
+  - reverse_lookup_translator
+  - table_translator@custom_phrase
+  - lua_translator@*lrime_parallel
+nihongo-r:
+  dictionary: nihongo-r
+  enable_completion: true
+  enable_sentence: false
+english:
+  dictionary: english
+  enable_completion: true
+  enable_sentence: false
+punctuator:
+  import_preset: default
+recognizer:
+  import_preset: default
+  patterns:
+    reverse_lookup: '`[a-z]*''?$'
+reverse_lookup:
+  comment_format:
+  - xform/([nl])v/$1ü/
+  dictionary: stroke
+  enable_completion: true
+  preedit_format:
+  - xlit/hspnz/一丨丿丶乙/
+  prefix: '`'
+  suffix: ''''
+  tips: 〔筆畫〕
+schema:
+  schema_id: lrime_polyglot
+  name: LRime 混输
+  version: 1.0.0-beta.1
+  dependencies:
+  - lrime_bpmf_index
+  - lrime_jyut_index
+  - stroke
+  - english
+  - nihongo-r
+  - zrm2000
+  - lrime_natural_tone_index
+speller:
+  algebra:
+  - erase/^xx$/
+  - derive/^([jqxy])u$/$1v/
+  - derive/^([aoe])([ioun])$/$1$1$2/
+  - xform/^([aoe])(ng)?$/$1$1$2/
+  - xform/iu$/Q/
+  - xform/[iu]a$/W/
+  - xform/[uv]an$/R/
+  - xform/[uv]e$/T/
+  - xform/ing$|uai$/Y/
+  - xform/^sh/U/
+  - xform/^ch/I/
+  - xform/^zh/V/
+  - xform/uo$/O/
+  - xform/[uv]n$/P/
+  - xform/i?ong$/S/
+  - xform/[iu]ang$/D/
+  - xform/(.)en$/$1F/
+  - xform/(.)eng$/$1G/
+  - xform/(.)ang$/$1H/
+  - xform/ian$/M/
+  - xform/(.)an$/$1J/
+  - xform/iao$/C/
+  - xform/(.)ao$/$1K/
+  - xform/(.)ai$/$1L/
+  - xform/(.)ei$/$1Z/
+  - xform/ie$/X/
+  - xform/ui$/V/
+  - xform/(.)ou$/$1B/
+  - xform/in$/N/
+  - xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/
+  alphabet: 1qaz2wsxedcrfv5tgbyhnujm8ik,9ol.0p;/-=6347!@#$%^
+  delimiter: ' '''
+  initials: 1qaz2wsxedcrfv5tgbyhnujm8ik,9ol.0p;/-
+  finals: =6347!@#$%^
+switches:
+- name: ascii_mode
+  reset: 0
+  states:
+  - 中文
+  - 西文
+- name: full_shape
+  states:
+  - 半角
+  - 全角
+- name: simplification
+  states:
+  - 繁體
+  - 简体
+- name: ascii_punct
+  states:
+  - 。，
+  - ．，
+translator:
+  dictionary: luna_pinyin
+  preedit_format: {}
+  prism: lrime_polyglot
+zrm2000:
+  dictionary: zrm2000
+  enable_sentence: false
+bpmf:
+  dictionary: terra_pinyin
+  prism: lrime_bpmf_index
+  preedit_format:
+  - xlit|1qaz2wsxedcrfv5tgbyhnujm8ik,9ol.0p;/-=6347'|ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦˉˊˇˋ˙
+    |
+  enable_user_dict: false
+  initial_quality: -0.5
+  spelling_hints: 24
+  always_show_comments: true
+  comment_format:
+  - xform/(?<!\S)m(\d)(?=\s|$)/mu$1/
+  - xform/(?<!\S)r5(?=\s|$)/er5/
+  - xform/iu/iou/
+  - xform/ui/uei/
+  - xform/ong/ung/
+  - xform/(?<!\S)yi?/i/
+  - xform/(?<!\S)wu?/u/
+  - xform/iu/v/
+  - xform/(?<!\S)([jqx])u/$1v/
+  - xform/([iuv])n/$1en/
+  - xform/(?<!\S)zhi?/Z/
+  - xform/(?<!\S)chi?/C/
+  - xform/(?<!\S)shi?/S/
+  - xform/(?<!\S)([zcsr])i/$1/
+  - xform/ai/A/
+  - xform/ei/I/
+  - xform/ao/O/
+  - xform/ou/U/
+  - xform/ang/K/
+  - xform/eng/G/
+  - xform/an/M/
+  - xform/en/N/
+  - xform/er/R/
+  - xform/eh/E/
+  - xform/([iv])e/$1E/
+  - xform/1//
+  - xform/(\S+)5/5$1/
+  - xlit|bpmfdtnlgkhjqxZCSrzcsiuvaoeEAIOUMNKGR2345|ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦˊˇˋ˙|
+  max_sentences: 0
+jyut:
+  dictionary: jyut6ping3
+  prism: lrime_jyut_index
+  enable_user_dict: false
+  initial_quality: 0.0
+  spelling_hints: 24
+  always_show_comments: true
+  max_sentences: 0
+menu:
+  alternative_select_labels:
+  - ⇧1
+  - ⇧2
+  - ⇧3
+  - ⇧4
+  - ⇧5
+  - ⇧6
+  - ⇧7
+  - ⇧8
+  - ⇧9
+  - ⇧0
+  alternative_select_keys: ''
+  page_size: 8
+simplifier:
+  option_name: simplification
+  opencc_config: t2s.json
+  excluded_types:
+  - lrime_japanese
+  inherit_comment: true
+key_binder:
+  bindings:
+  - when: has_menu
+    accept: Tab
+    send: Down
+natural_tone:
+  dictionary: terra_pinyin
+  prism: lrime_natural_tone_index
+  enable_user_dict: false
+  max_sentences: 0
+  enable_completion: false

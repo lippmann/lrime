@@ -1,0 +1,37 @@
+schema:
+  schema_id: lrime_bpmf_index
+  name: lrime_bpmf_index
+  version: 1.0.0-beta.1
+speller:
+  alphabet: 1qaz2wsxedcrfv5tgbyhnujm8ik,9ol.0p;/-=6347
+  algebra:
+  - xform/^m(\d)$/mu$1/
+  - xform/^r5$/er5/
+  - xform/iu/iou/
+  - xform/ui/uei/
+  - xform/ong/ung/
+  - xform/^yi?/i/
+  - xform/^wu?/u/
+  - xform/iu/v/
+  - xform/^([jqx])u/$1v/
+  - xform/([iuv])n/$1en/
+  - xform/^zhi?/Z/
+  - xform/^chi?/C/
+  - xform/^shi?/S/
+  - xform/^([zcsr])i/$1/
+  - xform/ai/A/
+  - xform/ei/I/
+  - xform/ao/O/
+  - xform/ou/U/
+  - xform/ang/K/
+  - xform/eng/G/
+  - xform/an/M/
+  - xform/en/N/
+  - xform/er/R/
+  - xform/eh/E/
+  - xform/([iv])e/$1E/
+  - derive/^([A-Za-z]+)[1-5]$/$1/
+  - xlit|bpmfdtnlgkhjqxZCSrzcsiuvaoeEAIOUMNKGR12345|1qaz2wsxedcrfv5tgbyhnujm8ik,9ol.0p;/-=6347|
+translator:
+  dictionary: terra_pinyin
+  prism: lrime_bpmf_index

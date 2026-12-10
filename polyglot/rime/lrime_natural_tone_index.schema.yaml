@@ -1,0 +1,42 @@
+schema:
+  schema_id: lrime_natural_tone_index
+  name: 自然码带调索引
+  version: 1.0.0-beta.1
+speller:
+  alphabet: abcdefghijklmnopqrstuvwxyz=6347
+  algebra:
+  - erase/(?:^xx)(?=[1-5]$)/
+  - derive/(?:^([jqxy])u)(?=[1-5]$)/$1v/
+  - derive/(?:^([aoe])([ioun]))(?=[1-5]$)/$1$1$2/
+  - xform/(?:^([aoe])(ng)?)(?=[1-5]$)/$1$1$2/
+  - xform/(?:iu)(?=[1-5]$)/Q/
+  - xform/(?:[iu]a)(?=[1-5]$)/W/
+  - xform/(?:[uv]an)(?=[1-5]$)/R/
+  - xform/(?:[uv]e)(?=[1-5]$)/T/
+  - xform/(?:ing$|uai)(?=[1-5]$)/Y/
+  - xform/^sh/U/
+  - xform/^ch/I/
+  - xform/^zh/V/
+  - xform/(?:uo)(?=[1-5]$)/O/
+  - xform/(?:[uv]n)(?=[1-5]$)/P/
+  - xform/(?:i?ong)(?=[1-5]$)/S/
+  - xform/(?:[iu]ang)(?=[1-5]$)/D/
+  - xform/(?:(.)en)(?=[1-5]$)/$1F/
+  - xform/(?:(.)eng)(?=[1-5]$)/$1G/
+  - xform/(?:(.)ang)(?=[1-5]$)/$1H/
+  - xform/(?:ian)(?=[1-5]$)/M/
+  - xform/(?:(.)an)(?=[1-5]$)/$1J/
+  - xform/(?:iao)(?=[1-5]$)/C/
+  - xform/(?:(.)ao)(?=[1-5]$)/$1K/
+  - xform/(?:(.)ai)(?=[1-5]$)/$1L/
+  - xform/(?:(.)ei)(?=[1-5]$)/$1Z/
+  - xform/(?:ie)(?=[1-5]$)/X/
+  - xform/(?:ui)(?=[1-5]$)/V/
+  - xform/(?:(.)ou)(?=[1-5]$)/$1B/
+  - xform/(?:in)(?=[1-5]$)/N/
+  - xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/
+  - derive/[1-5]$//
+  - xlit|12345|=6347|
+translator:
+  dictionary: terra_pinyin
+  prism: lrime_natural_tone_index
