@@ -1,0 +1,35 @@
+name: Publish LRime beta archive
+on:
+  push:
+    branches: ["publish/lrime-v1.0.0-beta.1"]
+    paths: [".github/workflows/lrime-beta-download.yml"]
+concurrency:
+  group: lrime-beta1-release
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Rebuild the tested source
+        env:
+          SOURCE: 95774780300ef4cae419cc90811d333be65a72ae
+        run: |
+          curl --fail --silent --show-error --location --retry 2 "https://codeload.github.com/lippmann/lrime/tar.gz/${SOURCE}" | tar -xz
+          cd "lrime-${SOURCE}"
+          python3 polyglot/scripts/build_bundle.py --stage "${RUNNER_TEMP}/lrime-rime" --zip "${RUNNER_TEMP}/LRime-1.0.0-beta.1-rime.zip"
+          cp polyglot/skin/lrime-hamster.cskin "${RUNNER_TEMP}/LRime-1.0.0-beta.1-Hamster.cskin"
+          cd "${RUNNER_TEMP}"
+          sha256sum LRime-1.0.0-beta.1-rime.zip LRime-1.0.0-beta.1-Hamster.cskin > LRime-1.0.0-beta.1-SHA256SUMS.txt
+      - name: Publish the beta assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.0.0-beta.1 \
+            "${RUNNER_TEMP}/LRime-1.0.0-beta.1-rime.zip" \
+            "${RUNNER_TEMP}/LRime-1.0.0-beta.1-Hamster.cskin" \
+            "${RUNNER_TEMP}/LRime-1.0.0-beta.1-SHA256SUMS.txt" \
+            --repo lippmann/lrime --target 95774780300ef4cae419cc90811d333be65a72ae \
+            --prerelease --title "LRime Polyglot 1.0.0-beta.1" \
+            --notes 'Install the Rime ZIP in a separate Hamster directory. The .cskin is optional. See polyglot/README.md at the release tag.'
