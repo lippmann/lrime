@@ -12,6 +12,7 @@ engine:
   - uniquifier
   processors:
   - ascii_composer
+  - lua_processor@*lrime_tone_guard
   - recognizer
   - key_binder
   - speller
@@ -56,8 +57,8 @@ reverse_lookup:
   tips: 〔筆畫〕
 schema:
   schema_id: lrime_polyglot
-  name: LRime 混输
-  version: 1.0.0-beta.1
+  name: LRime 共用声调（beta.2）
+  version: 1.0.0-beta.2
   dependencies:
   - lrime_bpmf_index
   - lrime_jyut_index
@@ -175,6 +176,8 @@ jyut:
   spelling_hints: 24
   always_show_comments: true
   max_sentences: 0
+  preedit_format:
+  - xlit|!@#$%^|123456|
 menu:
   alternative_select_labels:
   - ⇧1
@@ -206,3 +209,5 @@ natural_tone:
   enable_user_dict: false
   max_sentences: 0
   enable_completion: false
+  preedit_format:
+  - xlit|=6347|ˉˊˇˋ˙|

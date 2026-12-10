@@ -11,7 +11,7 @@ import zipfile
 
 REPO = Path(__file__).resolve().parents[2]
 APP = REPO / "polyglot"
-VERSION = "1.0.0-beta.1"
+VERSION = "1.0.0-beta.2"
 UPSTREAM = {
     "rime-luna-pinyin": ("84685a7e7793e43278ca29368977b79d74d37a03", ("luna_pinyin.dict.yaml",)),
     "rime-terra-pinyin": ("723e51bc266cf9464530c1ddedb856aa18e3da34", ("terra_pinyin.dict.yaml",)),
