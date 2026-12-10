@@ -1,0 +1,27 @@
+name: Publish LRime beta.2
+on:
+  push:
+    branches: [publish/lrime-v1.0.0-beta.2]
+    paths: ['.github/workflows/publish-lrime-beta2.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Build pinned source
+        run: |
+          set -euo pipefail
+          mkdir source
+          curl --fail --silent --show-error --location --retry 4 'https://codeload.github.com/lippmann/lrime/tar.gz/23a30069291717dfa4daee516ce6ff13481f55ac' | tar -xz --strip-components=1 -C source
+          python3 source/polyglot/scripts/build_bundle.py --stage rime-stage --zip LRime-1.0.0-beta.2-rime.zip
+          unzip -tq LRime-1.0.0-beta.2-rime.zip
+          unzip -p LRime-1.0.0-beta.2-rime.zip lrime_polyglot.schema.yaml | grep -F 'version: 1.0.0-beta.2'
+          sha256sum LRime-1.0.0-beta.2-rime.zip > LRime-1.0.0-beta.2-rime.zip.sha256
+      - name: Publish numbered prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0-beta.2 LRime-1.0.0-beta.2-rime.zip LRime-1.0.0-beta.2-rime.zip.sha256 --repo 'lippmann/lrime' --target '23a30069291717dfa4daee516ce6ff13481f55ac' --prerelease --title 'LRime v1.0.0-beta.2 · 共用声调' --notes-file source/polyglot/RELEASE-beta.2.md
