@@ -57,8 +57,8 @@ reverse_lookup:
   tips: 〔筆畫〕
 schema:
   schema_id: lrime_polyglot
-  name: LRime 共用声调（beta.2）
-  version: 1.0.0-beta.2
+  name: LRime 共用声调（beta.3）
+  version: 1.0.0-beta.3
   dependencies:
   - lrime_bpmf_index
   - lrime_jyut_index
@@ -121,7 +121,42 @@ switches:
   states:
   - 。，
   - ．，
+- name: lrime_neighbor
+  reset: 1
+  states: [误触提示关, 误触提示开]
 translator:
+  spelling_hints: 64
+  always_show_comments: true
+  comment_format:
+  - "xform/[1-5](?= |$)//"
+  - "xform/(?<!\\S)([aoe])(ng)?(?= |$)/$1$1$2/"
+  - "xform/iu(?= |$)/Q/"
+  - "xform/[iu]a(?= |$)/W/"
+  - "xform/[uv]an(?= |$)/R/"
+  - "xform/[uv]e(?= |$)/T/"
+  - "xform/ing(?= |$)|uai(?= |$)/Y/"
+  - "xform/(?<!\\S)sh/U/"
+  - "xform/(?<!\\S)ch/I/"
+  - "xform/(?<!\\S)zh/V/"
+  - "xform/uo(?= |$)/O/"
+  - "xform/[uv]n(?= |$)/P/"
+  - "xform/i?ong(?= |$)/S/"
+  - "xform/[iu]ang(?= |$)/D/"
+  - "xform/(\\S)en(?= |$)/$1F/"
+  - "xform/(\\S)eng(?= |$)/$1G/"
+  - "xform/(\\S)ang(?= |$)/$1H/"
+  - "xform/ian(?= |$)/M/"
+  - "xform/(\\S)an(?= |$)/$1J/"
+  - "xform/iao(?= |$)/C/"
+  - "xform/(\\S)ao(?= |$)/$1K/"
+  - "xform/(\\S)ai(?= |$)/$1L/"
+  - "xform/(\\S)ei(?= |$)/$1Z/"
+  - "xform/ie(?= |$)/X/"
+  - "xform/ui(?= |$)/V/"
+  - "xform/(\\S)ou(?= |$)/$1B/"
+  - "xform/in(?= |$)/N/"
+  - "xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/"
+  - "xform/ //"
   dictionary: luna_pinyin
   preedit_format: {}
   prism: lrime_polyglot
@@ -204,6 +239,38 @@ key_binder:
     accept: Tab
     send: Down
 natural_tone:
+  spelling_hints: 64
+  always_show_comments: true
+  comment_format:
+  - "xform/[1-5](?= |$)//"
+  - "xform/(?<!\\S)([aoe])(ng)?(?= |$)/$1$1$2/"
+  - "xform/iu(?= |$)/Q/"
+  - "xform/[iu]a(?= |$)/W/"
+  - "xform/[uv]an(?= |$)/R/"
+  - "xform/[uv]e(?= |$)/T/"
+  - "xform/ing(?= |$)|uai(?= |$)/Y/"
+  - "xform/(?<!\\S)sh/U/"
+  - "xform/(?<!\\S)ch/I/"
+  - "xform/(?<!\\S)zh/V/"
+  - "xform/uo(?= |$)/O/"
+  - "xform/[uv]n(?= |$)/P/"
+  - "xform/i?ong(?= |$)/S/"
+  - "xform/[iu]ang(?= |$)/D/"
+  - "xform/(\\S)en(?= |$)/$1F/"
+  - "xform/(\\S)eng(?= |$)/$1G/"
+  - "xform/(\\S)ang(?= |$)/$1H/"
+  - "xform/ian(?= |$)/M/"
+  - "xform/(\\S)an(?= |$)/$1J/"
+  - "xform/iao(?= |$)/C/"
+  - "xform/(\\S)ao(?= |$)/$1K/"
+  - "xform/(\\S)ai(?= |$)/$1L/"
+  - "xform/(\\S)ei(?= |$)/$1Z/"
+  - "xform/ie(?= |$)/X/"
+  - "xform/ui(?= |$)/V/"
+  - "xform/(\\S)ou(?= |$)/$1B/"
+  - "xform/in(?= |$)/N/"
+  - "xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/"
+  - "xform/ //"
   dictionary: terra_pinyin
   prism: lrime_natural_tone_index
   enable_user_dict: false
@@ -211,3 +278,43 @@ natural_tone:
   enable_completion: false
   preedit_format:
   - xlit|=6347|ˉˊˇˋ˙|
+
+neighbor_natural:
+  spelling_hints: 64
+  always_show_comments: true
+  comment_format:
+  - "xform/[1-5](?= |$)//"
+  - "xform/(?<!\\S)([aoe])(ng)?(?= |$)/$1$1$2/"
+  - "xform/iu(?= |$)/Q/"
+  - "xform/[iu]a(?= |$)/W/"
+  - "xform/[uv]an(?= |$)/R/"
+  - "xform/[uv]e(?= |$)/T/"
+  - "xform/ing(?= |$)|uai(?= |$)/Y/"
+  - "xform/(?<!\\S)sh/U/"
+  - "xform/(?<!\\S)ch/I/"
+  - "xform/(?<!\\S)zh/V/"
+  - "xform/uo(?= |$)/O/"
+  - "xform/[uv]n(?= |$)/P/"
+  - "xform/i?ong(?= |$)/S/"
+  - "xform/[iu]ang(?= |$)/D/"
+  - "xform/(\\S)en(?= |$)/$1F/"
+  - "xform/(\\S)eng(?= |$)/$1G/"
+  - "xform/(\\S)ang(?= |$)/$1H/"
+  - "xform/ian(?= |$)/M/"
+  - "xform/(\\S)an(?= |$)/$1J/"
+  - "xform/iao(?= |$)/C/"
+  - "xform/(\\S)ao(?= |$)/$1K/"
+  - "xform/(\\S)ai(?= |$)/$1L/"
+  - "xform/(\\S)ei(?= |$)/$1Z/"
+  - "xform/ie(?= |$)/X/"
+  - "xform/ui(?= |$)/V/"
+  - "xform/(\\S)ou(?= |$)/$1B/"
+  - "xform/in(?= |$)/N/"
+  - "xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/"
+  - "xform/ //"
+  dictionary: luna_pinyin
+  prism: lrime_polyglot
+  enable_user_dict: false
+  enable_sentence: false
+  enable_completion: false
+  preedit_format: {}

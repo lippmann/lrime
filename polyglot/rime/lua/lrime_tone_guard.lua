@@ -4,7 +4,16 @@ local tones = { [33]="!", [64]="@", [35]="#", [36]="$", [37]="%", [94]="^" }
 local symbols = { ["!"]=true, ["@"]=true, ["#"]=true, ["$"]=true, ["%"]=true, ["^"]=true }
 return function(key, env)
   local tone = tones[key.keycode]
-  if not tone or key:release() or key:ctrl() or key:alt() or key:super() then return 2 end
+  if key:release() or key:ctrl() or key:alt() or key:super() then return 2 end
+  -- The dedicated Zhuyin first-tone key sends '='. Leave its normal
+  -- phonetic handling intact, but never commit a stray or repeated '='.
+  if key.keycode == 61 then
+    local c = env.engine.context
+    if c:get_option("ascii_mode") then return 2 end
+    if not c:is_composing() or c.input:sub(-1) == "=" then return 1 end
+    return 2
+  end
+  if not tone then return 2 end
   local c = env.engine.context
   if c:get_option("ascii_mode") then return 2 end
   local raw = c.input
